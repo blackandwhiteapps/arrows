@@ -101,6 +101,18 @@ void main() {
     );
   });
 
+  testWidgets('the privacy policy can be read in the app', (tester) async {
+    await startEasy(tester);
+    await tester.tap(find.text('New Game'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Privacy'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('We collect no data'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(find.text('Brutal'), findsOneWidget);
+  });
+
   testWidgets('the grid button toggles', (tester) async {
     final state = await startEasy(tester);
     expect(state.widget.showGrid, isFalse);

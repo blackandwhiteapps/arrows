@@ -218,6 +218,51 @@ class _DifficultyDialog extends StatelessWidget {
           ],
         ),
       ),
+      actions: [
+        TextButton(
+          onPressed: () => showDialog<void>(
+            context: context,
+            builder: (context) => const _PrivacyDialog(),
+          ),
+          child: const Text('Privacy', style: TextStyle(color: Colors.white)),
+        ),
+      ],
+    );
+  }
+}
+
+class _PrivacyDialog extends StatelessWidget {
+  const _PrivacyDialog();
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: Colors.black,
+      shape: const RoundedRectangleBorder(
+        side: BorderSide(color: Colors.white, width: 2),
+      ),
+      title: const Text(
+        'Privacy Policy',
+        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+      ),
+      content: const SingleChildScrollView(
+        child: SelectableText(
+          'We collect no data. This app does not collect, transmit or share '
+          'any personal information. No ads, no analytics, no tracking.\n\n'
+          'Your current puzzle and grid setting are saved on your phone so you '
+          'can pick up where you left off. The app never sends them '
+          'anywhere.\n\n'
+          'The full policy is at\n'
+          'blackandwhiteapps.org/arrows-black-and-white/privacy',
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Close', style: TextStyle(color: Colors.white)),
+        ),
+      ],
     );
   }
 }
